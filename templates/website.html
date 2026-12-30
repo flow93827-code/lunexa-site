@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunexa</title>
+  <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    .splash-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      animation: pulseGlow 3s ease-in-out infinite alternate;
+      transition: opacity 1s ease-out;
+    }
+
+    /*Fade-out class triggered at 4 seconds */
+    .splash-container.fade-out {
+      opacity: 0;
+    }
+
+    /*Outlined Crescent moon match */
+    .moon-logo {
+      width: 115px;
+      height: 115px;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.65));
+    }
+
+    /* thin, clean geometric worldmark matchingyour design */
+    .brand-name {
+      font-size: 54px;
+      font-weight: 200;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+      user-select: none;
+    }
+
+    /* Subtle breathing glow animation */
+    @keyframes pulseGlow {
+      0% {
+        filter : drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+        transform: scale(0.99);
+      }
+      100% {
+        filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.85));
+        transform: scale(1.01);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="splash-container" id="splash">
+    <!--Custom SVG recreating your outlined crescent moon-->
+    <svg class="moon-logo" viewBox="0 0 100 100" fill="none" xmlns="http://w3org">
+      <path
+      d="M54 14C34.1177 14 18 30.1177 18 50C18 69.8823 34.1177 86 54 86C65.249 86 75.2912 80.8436 81.9082 72.7715C78.2345 74.205 74.2347 75 70.05 75C51.797 75 37 60.203 37 41.95C37 29.961 43.382 19.461 52.946 14.015C53.297 14.005 53.648 14 54 14Z"
+      stroke="#FFFFFF"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      />
+    </svg>
+
+    <div class="brand name">Lunexa</div>
+  </div>
+
+  <script>
+    // Start the 1-second fade out at 4 seconds so it finidhes fading right at 5 seconds
+    setTimeout(() => {
+      window.location.href = 'house.html';
+    }, 5000);
+  </script>
+</body>
+</html>  
