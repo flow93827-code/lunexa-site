@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+lunexa.sqlite3
+lunexa.sqlite3-shm
+lunexa.sqlite3-wal
