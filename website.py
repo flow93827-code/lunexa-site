@@ -6,8 +6,9 @@ from datetime import datetime, timedelta, timezone
 from functools import wraps
 from pathlib import Path
 
-from flask import Flask, g, jsonify, render_template, request, session
+from flask import Flask, g, jsonify, render_template, request, session, send_from_directory
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.config.update(
@@ -16,7 +17,11 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
+    UPLOAD_FOLDER=str(Path(__file__).with_name("static") / "uploads"),
+    MAX_CONTENT_LENGTH=10 * 1024 * 1024,
 )
+
+ALLOWED_VIDEO_EXTS = {"mp4", "webm", "mov", "m4v"}
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -30,6 +35,7 @@ def get_db():
 
 def init_db():
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
+    Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(app.config["DATABASE"], timeout=10) as db:
         db.execute("PRAGMA journal_mode = WAL")
         db.executescript("""
@@ -59,6 +65,13 @@ def init_db():
             );
             CREATE INDEX IF NOT EXISTS messages_pair_idx
                 ON messages(sender_id, recipient_id, id);
+            CREATE TABLE IF NOT EXISTS videos (
+                id INTEGER PRIMARY KEY,
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                filename TEXT NOT NULL,
+                caption TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            );
         """)
 
 def public_profile(row, online=False):
@@ -289,18 +302,57 @@ def update_profile():
     profile = db.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
     return jsonify(profile=public_profile(profile))
 
+# --- NEW: VIDEOS / CREATE ---
+@app.post("/api/upload_video")
+@require_login
+def upload_video():
+    user = current_user()
+    if "video" not in request.files:
+        return jsonify(error="No video file."), 400
+    file = request.files["video"]
+    if not file or not file.filename:
+        return jsonify(error="Pick a video first."), 400
+    ext = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else ""
+    if ext not in ALLOWED_VIDEO_EXTS:
+        return jsonify(error="Use MP4, WebM or MOV."), 400
+    caption = str(request.form.get("caption", "")).strip()[:120]
+    safe = secure_filename(file.filename)
+    filename = f"{user['id']}_{int(datetime.now(timezone.utc).timestamp())}_{safe}"
+    Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
+    file.save(str(Path(app.config["UPLOAD_FOLDER"]) / filename))
+    db = get_db()
+    db.execute("INSERT INTO videos (user_id, filename, caption, created_at) VALUES (?, ?, ?, ?)", (user["id"], filename, caption, now()))
+    db.commit()
+    return jsonify(ok=True), 201
+
+@app.get("/api/videos")
+@require_login
+def list_videos():
+    rows = get_db().execute("""
+        SELECT videos.*, users.username FROM videos
+        JOIN users ON users.id = videos.user_id
+        ORDER BY videos.id DESC LIMIT 50
+    """).fetchall()
+    return jsonify(videos=[{
+        "username": r["username"],
+        "caption": r["caption"],
+        "created_at": r["created_at"],
+        "url": f"/static/uploads/{r['filename']}"
+    } for r in rows])
+
 @app.route("/admin")
 def admin():
     db = get_db()
     total_users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
     total_swipes = db.execute("SELECT COUNT(*) FROM swipes").fetchone()[0]
     total_messages = db.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+    total_videos = db.execute("SELECT COUNT(*) FROM videos").fetchone()[0]
     last_users = db.execute("SELECT username, name, bio, created_at, last_seen FROM users ORDER BY id DESC LIMIT 20").fetchall()
     html = f"""
     <body style="background:#0b0b12;color:white;font-family:sans-serif;padding:20px">
     <h1>👑 LUNEXA ADMIN - Boss Only</h1>
     <h2>Total Users: {total_users}</h2>
-    <p>Total Swipes: {total_swipes} | Total Messages: {total_messages}</p>
+    <p>Total Swipes: {total_swipes} | Total Messages: {total_messages} | Total Videos: {total_videos}</p>
     <h3>Last 20 People:</h3>
     """
     for u in last_users:
