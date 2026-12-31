@@ -18,7 +18,7 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
     UPLOAD_FOLDER=str(Path(__file__).with_name("static") / "uploads"),
-    MAX_CONTENT_LENGTH=10 * 1024 * 1024,
+    MAX_CONTENT_LENGTH=50 * 1024 * 1024,
 )
 
 ALLOWED_VIDEO_EXTS = {"mp4", "webm", "mov", "m4v"}
