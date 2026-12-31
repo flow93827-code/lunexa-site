@@ -6,19 +6,7 @@
   <meta name="theme-color" content="#080808">
   <title>Lunexa — Meet your kind of people</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080808;
-      --panel: #111;
-      --panel-raised: #181818;
-      --line: #292929;
-      --muted: #999;
-      --white: #f8f7f5;
-      --accent: #f8f7f5;
-      --danger: #d98787;
-      font-family: "DM Sans", sans-serif;
-      font-synthesis: none;
-    }
+    :root { color-scheme: dark; --bg: #080808; --panel: #111; --panel-raised: #181818; --line: #292929; --muted: #999; --white: #f8f7f5; --accent: #f8f7f5; --danger: #d98787; font-family: "DM Sans", sans-serif; font-synthesis: none; }
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--white); }
     button, input, textarea { font: inherit; }
@@ -128,7 +116,6 @@
     .profile-details p { margin: 0; color: #e2e2e2; font-size: .9rem; line-height: 1.7; }
     .profile-details .field { max-width: 390px; }
     .toast { position: fixed; z-index: 9; right: 22px; bottom: 22px; max-width: min(390px, calc(100vw - 44px)); padding: 13px 17px; border: 1px solid #424242; border-radius: 9px; background: #191919; color: white; box-shadow: 0 12px 36px #0009; }
-    /* NEW: CREATE / ADD VIDEO STYLES */
     .create-panel { max-width: 700px; padding: clamp(22px, 5vw, 32px); border: 1px solid var(--line); border-radius: 13px; background: #101010; }
     .upload-drop { display: block; padding: 28px; border: 1px dashed #444; border-radius: 12px; text-align: center; cursor: pointer; background: #0a0a0a; margin-bottom: 14px; }
     .upload-drop small { color: #888; display: block; margin-top: 6px; }
@@ -140,54 +127,15 @@
     .video-card .v-meta strong { font-size: .85rem; display: block; }
     .video-card .v-meta small { color: #888; font-size: .75rem; }
     .video-card .v-meta p { margin: 6px 0 0; color: #ddd; font-size: .85rem; line-height: 1.5; }
-    @media (max-width: 850px) {
-      .app-shell { grid-template-columns: 76px minmax(0, 1fr); }
-      .sidebar { align-items: center; padding: 22px 9px 12px; }
-      .sidebar .brand { padding: 0 0 30px; font-size: 2.4rem; }
-      .nav-btn { width: 54px; justify-content: center; padding: 14px 0; font-size: 0; }
-      .nav-btn svg { width: 21px; height: 21px; }
-      .user-chip { flex-wrap: wrap; justify-content: center; padding: 12px 0; }
-      .user-chip > div:nth-child(2), .logout-btn, .online-summary { display: none; }
-      .discover-layout { grid-template-columns: minmax(0, 480px); }
-      .side-note { display: none; }
-    }
-    @media (max-width: 600px) {
-      .auth-screen { grid-template-columns: 1fr; }
-      .auth-art { min-height: 225px; padding: 25px 26px 23px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .auth-art .brand { font-size: 4rem; }
-      .auth-art h1 { max-width: 380px; font-size: 2rem; }
-      .auth-art p { margin-top: 8px; font-size: .82rem; }
-      .auth-card-wrap { padding: 26px; }
-      .app-shell { display: block; min-height: 100vh; padding-bottom: 72px; }
-      .sidebar { display: none; }
-      .main { padding: 20px 16px 30px; }
-      .topbar { margin-bottom: 22px; }
-      .mobile-brand { display: block; font-family: "Alex Brush", cursive; font-size: 2rem; }
-      .topbar h1 { font-size: 1.45rem; }
-      .topbar p { font-size: .78rem; }
-      .topbar .eyebrow { display: none; }
-      .mobile-nav { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-around; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #2b2b2b; background: #0b0b0bf2; backdrop-filter: blur(12px); }
-      .mobile-nav .nav-btn { display: grid; width: 74px; gap: 5px; justify-items: center; padding: 7px 0; font-size: .65rem; }
-      .mobile-nav .nav-btn svg { width: 20px; height: 20px; }
-      .swipe-card { min-height: min(62vh, 590px); }
-      .discover-layout { display: block; }
-      .matches-layout { grid-template-columns: 100%; min-height: 62vh; }
-      .match-list { border-right: 0; }
-      .chat-panel { min-height: 50vh; }
-      .profile-panel { padding: 21px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    @media (max-width: 850px) { .app-shell { grid-template-columns: 76px minmax(0, 1fr); } .sidebar { align-items: center; padding: 22px 9px 12px; } .sidebar .brand { padding: 0 0 30px; font-size: 2.4rem; } .nav-btn { width: 54px; justify-content: center; padding: 14px 0; font-size: 0; } .nav-btn svg { width: 21px; height: 21px; } .user-chip { flex-wrap: wrap; justify-content: center; padding: 12px 0; } .user-chip > div:nth-child(2), .logout-btn, .online-summary { display: none; } .discover-layout { grid-template-columns: minmax(0, 480px); } .side-note { display: none; } }
+    @media (max-width: 600px) { .auth-screen { grid-template-columns: 1fr; } .auth-art { min-height: 225px; padding: 25px 26px 23px; border-right: 0; border-bottom: 1px solid var(--line); } .auth-art .brand { font-size: 4rem; } .auth-art h1 { max-width: 380px; font-size: 2rem; } .auth-art p { margin-top: 8px; font-size: .82rem; } .auth-card-wrap { padding: 26px; } .app-shell { display: block; min-height: 100vh; padding-bottom: 72px; } .sidebar { display: none; } .main { padding: 20px 16px 30px; } .topbar { margin-bottom: 22px; } .mobile-brand { display: block; font-family: "Alex Brush", cursive; font-size: 2rem; } .topbar h1 { font-size: 1.45rem; } .topbar p { font-size: .78rem; } .topbar .eyebrow { display: none; } .mobile-nav { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-around; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #2b2b2b; background: #0b0b0bf2; backdrop-filter: blur(12px); } .mobile-nav .nav-btn { display: grid; width: 74px; gap: 5px; justify-items: center; padding: 7px 0; font-size: .65rem; } .mobile-nav .nav-btn svg { width: 20px; height: 20px; } .swipe-card { min-height: min(62vh, 590px); } .discover-layout { display: block; } .matches-layout { grid-template-columns: 100%; min-height: 62vh; } .match-list { border-right: 0; } .chat-panel { min-height: 50vh; } .profile-panel { padding: 21px; } }
   </style>
 </head>
 <body>
   <main id="authScreen" class="auth-screen">
     <section class="auth-art">
       <a class="brand" href="/" aria-label="Lunexa home">Lunexa</a>
-      <div>
-        <div class="eyebrow">A little closer, a little more human</div>
-        <h1>Meet people.<br><span>Make it meaningful.</span></h1>
-        <p>A calm corner of the internet for discovering your kind of people, one thoughtful connection at a time.</p>
-      </div>
+      <div><div class="eyebrow">A little closer, a little more human</div><h1>Meet people.<br><span>Make it meaningful.</span></h1><p>A calm corner of the internet for discovering your kind of people, one thoughtful connection at a time.</p></div>
       <div class="eyebrow">Lunexa · Find your orbit</div>
     </section>
     <section class="auth-card-wrap">
@@ -216,6 +164,7 @@
       <a class="brand" href="/" aria-label="Lunexa home">Lunexa</a>
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-btn active" type="button" data-page="discover"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Discover</button>
+        <button class="nav-btn" type="button" data-page="reels">▶ Reels</button>
         <button class="nav-btn" type="button" data-page="create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Create</button>
         <button class="nav-btn" type="button" data-page="messages"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.4-3.4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7z"></path></svg>Messages <span id="matchBadge"></span></button>
         <button class="nav-btn" type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>My profile</button>
@@ -249,7 +198,21 @@
           <aside class="side-note"><strong>Good connections take a moment.</strong>Take a look at each profile, follow your instincts, and see where a simple hello can lead.</aside>
         </div>
       </section>
-      <!-- NEW: CREATE / ADD VIDEO PAGE -->
+      <!-- REELS SCREEN - CONNECTED TO home.js -->
+      <section class="section" id="reelsPage" style="margin:-35px -72px -48px">
+        <div style="max-width:430px;margin:0 auto;background:#000;position:relative;height:calc(100vh - 72px);overflow:hidden">
+          <div style="position:absolute;top:12px;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:20px;font-weight:700"><span style="opacity:.6">Following</span><span style="border-bottom:2px solid #fff;padding-bottom:4px">Reels</span></div>
+          <div id="reelBox" style="width:100%;height:100%;background:#111;display:grid;place-items:center"><p style="color:#888;padding:20px;text-align:center">No reels yet.<br>Post in CREATE first!</p></div>
+          <div style="position:absolute;right:12px;bottom:110px;z-index:10;display:flex;flex-direction:column;gap:18px;align-items:center">
+            <button onclick="likeReel()" style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer">♡<div id="reelLikes" style="font-size:11px">0</div></button>
+            <button onclick="showToast('Comments coming soon!')" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer">💬</button>
+            <button onclick="shareReel()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer">↗</button>
+            <button onclick="nextReel()" style="background:#fff;color:#000;border:none;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer">↓</button>
+          </div>
+          <div style="position:absolute;left:14px;right:60px;bottom:90px;z-index:10;color:#fff"><strong id="reelUser">@lunexa</strong><p id="reelCaption" style="margin:6px 0 0;font-size:14px"></p><small style="color:#bbb">🎵 Original Audio - Lunexa</small></div>
+        </div>
+      </section>
+      <!-- CREATE / ADD VIDEO PAGE -->
       <section class="section" id="createPage">
         <div class="create-panel">
           <h2 style="margin:0 0 6px">Add a video</h2>
@@ -286,6 +249,7 @@
     </main>
     <nav class="mobile-nav" aria-label="Main navigation">
       <button class="nav-btn active" type="button" data-page="discover"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Discover</button>
+      <button class="nav-btn" type="button" data-page="reels">▶ Reels</button>
       <button class="nav-btn" type="button" data-page="create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Create</button>
       <button class="nav-btn" type="button" data-page="messages"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.4-3.4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7z"></path></svg>Messages</button>
       <button class="nav-btn" type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>Profile</button>
@@ -297,356 +261,6 @@
     <div class="eyebrow">A closer look</div><h2 id="dialogName" style="margin:12px 0 3px;font-weight:500"></h2><p id="dialogHandle" style="margin:0;color:#999"></p>
     <p id="dialogBio" style="margin:20px 0;color:#ddd;line-height:1.7"></p><div class="interest-list" id="dialogInterests"></div>
   </dialog>
-  <script>
-    const authScreen = document.querySelector("#authScreen");
-    const appShell = document.querySelector("#appShell");
-    const authForm = document.querySelector("#authForm");
-    const authError = document.querySelector("#authError");
-    let authMode = "login";
-    let me = null;
-    let profiles = [];
-    let profileIndex = 0;
-    let activeMatch = null;
-    let toastTimer;
-
-    async function api(path, options = {}) {
-      const response = await fetch(path, {
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-        ...options
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-      return data;
-    }
-
-    function initials(name) { return (name || "?").trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase(); }
-    function showToast(message) {
-      const toast = document.querySelector("#toast");
-      toast.textContent = message;
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
-    }
-    function setMode(mode) {
-      authMode = mode;
-      const registering = mode === "register";
-      document.querySelector("#nameField").classList.toggle("hidden", !registering);
-      document.querySelector("#bioField").classList.toggle("hidden", !registering);
-      document.querySelector("#authTitle").textContent = registering ? "Create your profile" : "Welcome back";
-      document.querySelector("#authSubtitle").textContent = registering ? "Choose a handle and a private key to start your Lunexa profile." : "Sign in to your Lunexa profile with your personal access key.";
-      document.querySelector("#authSubmit").textContent = registering ? "Create profile" : "Sign in";
-      document.querySelectorAll(".auth-tab").forEach(tab => {
-        const active = tab.dataset.mode === mode;
-        tab.classList.toggle("active", active);
-        tab.setAttribute("aria-selected", String(active));
-      });
-      document.querySelector("#accessKey").setAttribute("autocomplete", registering ? "new-password" : "current-password");
-      authError.textContent = "";
-    }
-    function setMe(profile) {
-      me = profile;
-      authScreen.classList.add("hidden");
-      appShell.classList.remove("hidden");
-      document.querySelector("#sidebarName").textContent = profile.name;
-      document.querySelector("#sidebarHandle").textContent = `@${profile.username}`;
-      document.querySelector("#sidebarAvatar").textContent = initials(profile.name);
-      document.querySelector("#profileAvatar").textContent = initials(profile.name);
-      document.querySelector("#profileName").textContent = profile.name;
-      document.querySelector("#profileHandle").textContent = `@${profile.username}`;
-      document.querySelector("#profileBio").textContent = profile.bio || "Your introduction is waiting to be written.";
-      document.querySelector("#editBio").value = profile.bio || "";
-      refreshDiscover();
-      refreshMatches();
-      refreshOnline();
-      refreshVideos();
-    }
-    async function refreshDiscover() {
-      try {
-        const result = await api("/api/discover");
-        profiles = result.profiles;
-        profileIndex = 0;
-        renderCard();
-      } catch (error) { showToast(error.message); }
-    }
-    function renderCard() {
-      const profile = profiles[profileIndex];
-      const empty = document.querySelector("#discoverEmpty");
-      const card = document.querySelector("#swipeCard");
-      const actions = document.querySelector("#cardActions");
-      empty.classList.toggle("hidden", Boolean(profile));
-      card.classList.toggle("hidden", !profile);
-      actions.classList.toggle("hidden", !profile);
-      document.querySelector("#swipeHint").classList.toggle("hidden", !profile);
-      if (!profile) return;
-      document.querySelector("#cardOnline").innerHTML = `<span class="online-dot"></span>${profile.online ? "Here now" : "On Lunexa"}`;
-      document.querySelector("#cardInitial").textContent = initials(profile.name);
-      document.querySelector("#cardName").textContent = profile.name;
-      document.querySelector("#cardHandle").textContent = `@${profile.username}`;
-      document.querySelector("#cardBio").textContent = profile.bio || "Still finding the words for this one.";
-      renderInterests(document.querySelector("#cardInterests"), profile.interests);
-    }
-    function renderInterests(target, interests = []) {
-      target.replaceChildren(...interests.map(label => {
-        const tag = document.createElement("span");
-        tag.className = "interest";
-        tag.textContent = label;
-        return tag;
-      }));
-    }
-    async function swipe(decision) {
-      const profile = profiles[profileIndex];
-      if (!profile) return;
-      const card = document.querySelector("#swipeCard");
-      const stamp = document.querySelector(decision === "like" ? "#likeStamp" : "#passStamp");
-      stamp.style.opacity = "1";
-      card.style.transition = "transform .24s ease, opacity .24s ease";
-      card.style.transform = `translateX(${decision === "like" ? 115 : -115}%) rotate(${decision === "like" ? 12 : -12}deg)`;
-      card.style.opacity = "0";
-      try {
-        const result = await api("/api/swipes", { method: "POST", body: JSON.stringify({ username: profile.username, decision }) });
-        if (result.match) showToast(`It’s a connection! You and ${profile.name} liked each other.`);
-        profiles.splice(profileIndex, 1);
-        renderCard();
-        refreshMatches();
-      } catch (error) { showToast(error.message); }
-      card.style.transition = "";
-      card.style.transform = "";
-      card.style.opacity = "";
-      stamp.style.opacity = "";
-    }
-    function openProfile(profile) {
-      if (!profile) return;
-      document.querySelector("#dialogName").textContent = profile.name;
-      document.querySelector("#dialogHandle").textContent = `@${profile.username} · ${profile.online ? "Here now" : "On Lunexa"}`;
-      document.querySelector("#dialogBio").textContent = profile.bio || "Still finding the words for this one.";
-      renderInterests(document.querySelector("#dialogInterests"), profile.interests);
-      document.querySelector("#profileDialog").showModal();
-    }
-    async function refreshMatches() {
-      try {
-        const { matches } = await api("/api/matches");
-        const list = document.querySelector("#matchList");
-        list.replaceChildren();
-        document.querySelector("#matchBadge").textContent = matches.length ? `· ${matches.length}` : "";
-        if (!matches.length) {
-          const empty = document.createElement("p");
-          empty.style.cssText = "padding:12px 18px;color:#888;font-size:.8rem;line-height:1.6";
-          empty.textContent = "Your mutual likes will appear here.";
-          list.append(empty);
-        }
-        matches.forEach(match => {
-          const button = document.createElement("button");
-          button.className = `match-item${activeMatch?.username === match.username ? " selected" : ""}`;
-          button.type = "button";
-          const avatar = document.createElement("span");
-          avatar.className = "avatar";
-          avatar.textContent = initials(match.name);
-          const details = document.createElement("span");
-          const name = document.createElement("strong");
-          name.textContent = match.name;
-          const status = document.createElement("small");
-          status.textContent = match.online ? "Here now" : "Connected";
-          details.append(name, status);
-          button.append(avatar, details);
-          button.addEventListener("click", () => openChat(match));
-          list.append(button);
-        });
-      } catch (error) { showToast(error.message); }
-    }
-    async function openChat(match) {
-      activeMatch = match;
-      const panel = document.querySelector("#chatPanel");
-      panel.replaceChildren();
-      const head = document.createElement("div");
-      head.className = "chat-head";
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.textContent = initials(match.name);
-      const identity = document.createElement("div");
-      const name = document.createElement("strong");
-      name.textContent = match.name;
-      const status = document.createElement("small");
-      status.textContent = match.online ? "Here now" : `@${match.username}`;
-      identity.append(name, status);
-      head.append(avatar, identity);
-      const messageList = document.createElement("div");
-      messageList.className = "chat-messages";
-      messageList.id = "chatMessages";
-      const form = document.createElement("form");
-      form.className = "message-compose";
-      form.id = "messageForm";
-      const input = document.createElement("input");
-      input.name = "body";
-      input.maxLength = 2000;
-      input.autocomplete = "off";
-      input.placeholder = "Write a message…";
-      input.setAttribute("aria-label", "Write a message");
-      input.required = true;
-      const send = document.createElement("button");
-      send.type = "submit";
-      send.setAttribute("aria-label", "Send message");
-      send.textContent = "➤";
-      form.append(input, send);
-      panel.append(head, messageList, form);
-      document.querySelectorAll(".match-item").forEach(item => item.classList.toggle("selected", item.querySelector("strong")?.textContent === match.name));
-      form.addEventListener("submit", sendMessage);
-      await refreshMessages();
-    }
-    async function refreshMessages() {
-      if (!activeMatch) return;
-      try {
-        const { messages } = await api(`/api/messages/${encodeURIComponent(activeMatch.username)}`);
-        const container = document.querySelector("#chatMessages");
-        if (!container) return;
-        const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
-        container.replaceChildren();
-        messages.forEach(message => {
-          const bubble = document.createElement("div");
-          bubble.className = `bubble${message.mine ? " mine" : ""}`;
-          bubble.append(document.createTextNode(message.body));
-          const time = document.createElement("span");
-          time.className = "bubble-time";
-          time.textContent = new Date(message.created_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-          bubble.append(time);
-          container.append(bubble);
-        });
-        if (nearBottom) container.scrollTop = container.scrollHeight;
-      } catch (error) { showToast(error.message); }
-    }
-    async function sendMessage(event) {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const input = form.elements.body;
-      const body = input.value.trim();
-      if (!body || !activeMatch) return;
-      input.value = "";
-      try {
-        await api(`/api/messages/${encodeURIComponent(activeMatch.username)}`, { method: "POST", body: JSON.stringify({ body }) });
-        await refreshMessages();
-      } catch (error) { input.value = body; showToast(error.message); }
-    }
-    async function refreshOnline() {
-      try {
-        const data = await api("/api/online");
-        document.querySelector("#onlineCount").textContent = data.count ? `${data.count} ${data.count === 1 ? "person" : "people"} online` : "Your people are just around the corner";
-      } catch (error) { console.warn(error); }
-    }
-    // NEW: VIDEOS
-    async function refreshVideos() {
-      try {
-        const res = await fetch("/api/videos", { credentials: "same-origin" });
-        const data = await res.json().catch(() => ({ videos: [] }));
-        const grid = document.querySelector("#videoGrid");
-        const empty = document.querySelector("#videoEmpty");
-        grid.replaceChildren();
-        const videos = data.videos || [];
-        empty.classList.toggle("hidden", videos.length > 0);
-        videos.forEach(v => {
-          const card = document.createElement("div");
-          card.className = "video-card";
-          const vid = document.createElement("video");
-          vid.src = v.url; vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
-          const meta = document.createElement("div"); meta.className = "v-meta";
-          const who = document.createElement("strong"); who.textContent = "@" + (v.username || "lunexa");
-          const when = document.createElement("small"); when.textContent = new Date(v.created_at).toLocaleString();
-          const cap = document.createElement("p"); cap.textContent = v.caption || "";
-          meta.append(who, when, cap);
-          card.append(vid, meta);
-          grid.append(card);
-        });
-      } catch(e) { console.warn(e); }
-    }
-    function showPage(page) {
-      document.querySelectorAll(".section").forEach(section => section.classList.toggle("active", section.id === `${page}Page`));
-      document.querySelectorAll(".nav-btn[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-      const titles = { discover: ["Discover", "A swipe is just the beginning."], create: ["Create", "Add a video - anybody can post."], messages: ["Messages", "A good conversation starts with a connection."], profile: ["Your profile", "A little more of you, just for your people."] };
-      document.querySelector("#pageTitle").textContent = titles[page][0];
-      document.querySelector("#pageSubtitle").textContent = titles[page][1];
-      if (page === "messages") refreshMatches();
-      if (page === "create") refreshVideos();
-    }
-
-    document.querySelectorAll(".auth-tab").forEach(tab => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
-    authForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      authError.textContent = "";
-      const fields = Object.fromEntries(new FormData(authForm).entries());
-      try {
-        const result = await api(authMode === "login" ? "/api/login" : "/api/register", { method: "POST", body: JSON.stringify(fields) });
-        authForm.reset();
-        setMe(result.profile);
-      } catch (error) { authError.textContent = error.message; }
-    });
-    document.querySelectorAll(".nav-btn[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
-    document.querySelectorAll("[data-logout]").forEach(button => button.addEventListener("click", async () => {
-      try { await api("/api/logout", { method: "POST", body: "{}" }); }
-      catch (error) { showToast(error.message); return; }
-      me = null; activeMatch = null;
-      appShell.classList.add("hidden"); authScreen.classList.remove("hidden"); setMode("login");
-    }));
-    document.querySelector("#passButton").addEventListener("click", () => swipe("pass"));
-    document.querySelector("#likeButton").addEventListener("click", () => swipe("like"));
-    document.querySelector("#viewButton").addEventListener("click", () => openProfile(profiles[profileIndex]));
-    document.querySelector("#saveProfile").addEventListener("click", async () => {
-      try {
-        const result = await api("/api/profile", { method: "PATCH", body: JSON.stringify({ bio: document.querySelector("#editBio").value }) });
-        me = result.profile;
-        document.querySelector("#profileBio").textContent = me.bio || "Your introduction is waiting to be written.";
-        showToast("Your introduction has been saved.");
-      } catch (error) { showToast(error.message); }
-    });
-    // NEW: VIDEO UPLOAD HANDLERS
-    document.querySelector("#videoFile").addEventListener("change", e => {
-      const f = e.target.files[0]; if(!f) return;
-      const v = document.querySelector("#createPreview");
-      v.src = URL.createObjectURL(f); v.style.display = "block";
-    });
-    document.querySelector("#videoForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const err = document.querySelector("#videoError"); err.textContent = "";
-      const file = document.querySelector("#videoFile").files[0];
-      if(!file){ err.textContent = "Pick a video first."; return; }
-      if(file.size > 10*1024*1024){ err.textContent = "Video too big - max 10MB."; return; }
-      const fd = new FormData();
-      fd.append("video", file);
-      fd.append("caption", document.querySelector("#videoCaption").value);
-      try {
-        const res = await fetch("/api/upload_video", { method: "POST", body: fd, credentials: "same-origin" });
-        const data = await res.json().catch(() => ({}));
-        if(!res.ok) throw new Error(data.error || "Upload failed");
-        showToast("Video posted! 🔥");
-        document.querySelector("#videoForm").reset();
-        document.querySelector("#createPreview").style.display = "none";
-        refreshVideos();
-      } catch(err2){ err.textContent = err2.message; }
-    });
-    let dragStart = null;
-    document.querySelector("#swipeCard").addEventListener("pointerdown", event => {
-      if (event.target.closest("button")) return;
-      dragStart = { x: event.clientX, y: event.clientY };
-    });
-    document.querySelector("#swipeCard").addEventListener("pointerup", event => {
-      if (!dragStart) return;
-      const dx = event.clientX - dragStart.x;
-      if (Math.abs(dx) > 75) swipe(dx > 0 ? "like" : "pass");
-      dragStart = null;
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") return;
-      if (event.key === "ArrowRight" && !appShell.classList.contains("hidden") && document.querySelector("#discoverPage").classList.contains("active")) swipe("like");
-      if (event.key === "ArrowLeft" && !appShell.classList.contains("hidden") && document.querySelector("#discoverPage").classList.contains("active")) swipe("pass");
-    });
-    api("/api/me").then(result => { if (result.profile) setMe(result.profile); }).catch(() => {});
-    setInterval(() => {
-      if (!me) return;
-      api("/api/heartbeat", { method: "POST", body: "{}" }).catch(() => {});
-      refreshOnline();
-      if (activeMatch && document.querySelector("#messagesPage").classList.contains("active")) refreshMessages();
-    }, 12000);
-    setInterval(() => {
-      if (me && document.querySelector("#messagesPage").classList.contains("active")) refreshMatches();
-    }, 30000);
-  </script>
+  <script src="/static/js/home.js"></script>
 </body>
 </html>
