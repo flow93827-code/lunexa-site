@@ -128,6 +128,18 @@
     .profile-details p { margin: 0; color: #e2e2e2; font-size: .9rem; line-height: 1.7; }
     .profile-details .field { max-width: 390px; }
     .toast { position: fixed; z-index: 9; right: 22px; bottom: 22px; max-width: min(390px, calc(100vw - 44px)); padding: 13px 17px; border: 1px solid #424242; border-radius: 9px; background: #191919; color: white; box-shadow: 0 12px 36px #0009; }
+    /* NEW: CREATE / ADD VIDEO STYLES */
+    .create-panel { max-width: 700px; padding: clamp(22px, 5vw, 32px); border: 1px solid var(--line); border-radius: 13px; background: #101010; }
+    .upload-drop { display: block; padding: 28px; border: 1px dashed #444; border-radius: 12px; text-align: center; cursor: pointer; background: #0a0a0a; margin-bottom: 14px; }
+    .upload-drop small { color: #888; display: block; margin-top: 6px; }
+    #createPreview { width: 100%; border-radius: 12px; display: none; margin-bottom: 14px; max-height: 320px; background: #000; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
+    .video-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #111; }
+    .video-card video { width: 100%; aspect-ratio: 9/12; object-fit: cover; background: #000; display: block; }
+    .video-card .v-meta { padding: 12px; }
+    .video-card .v-meta strong { font-size: .85rem; display: block; }
+    .video-card .v-meta small { color: #888; font-size: .75rem; }
+    .video-card .v-meta p { margin: 6px 0 0; color: #ddd; font-size: .85rem; line-height: 1.5; }
     @media (max-width: 850px) {
       .app-shell { grid-template-columns: 76px minmax(0, 1fr); }
       .sidebar { align-items: center; padding: 22px 9px 12px; }
@@ -204,6 +216,7 @@
       <a class="brand" href="/" aria-label="Lunexa home">Lunexa</a>
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-btn active" type="button" data-page="discover"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Discover</button>
+        <button class="nav-btn" type="button" data-page="create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Create</button>
         <button class="nav-btn" type="button" data-page="messages"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.4-3.4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7z"></path></svg>Messages <span id="matchBadge"></span></button>
         <button class="nav-btn" type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>My profile</button>
       </nav>
@@ -236,6 +249,24 @@
           <aside class="side-note"><strong>Good connections take a moment.</strong>Take a look at each profile, follow your instincts, and see where a simple hello can lead.</aside>
         </div>
       </section>
+      <!-- NEW: CREATE / ADD VIDEO PAGE -->
+      <section class="section" id="createPage">
+        <div class="create-panel">
+          <h2 style="margin:0 0 6px">Add a video</h2>
+          <p style="margin:0 0 18px;color:#999;font-size:.9rem">Anybody can add a video. It shows for everyone on Lunexa.</p>
+          <form id="videoForm">
+            <label class="upload-drop" for="videoFile">📹 Tap to pick video from phone<small>MP4, max 15 sec, max 10MB</small></label>
+            <input type="file" id="videoFile" accept="video/*" hidden required>
+            <video id="createPreview" controls muted playsinline></video>
+            <div class="field"><label for="videoCaption">Caption</label><textarea id="videoCaption" maxlength="120" placeholder="Write a caption... #lunexa"></textarea></div>
+            <button class="primary-btn" type="submit" style="width:100%">POST VIDEO →</button>
+            <div class="form-note" id="videoError"></div>
+          </form>
+        </div>
+        <h3 style="margin:28px 0 0">Latest videos</h3>
+        <div class="video-grid" id="videoGrid"></div>
+        <div id="videoEmpty" class="empty-state" style="margin-top:16px"><h2>No videos yet</h2><p>Be the first to post! Tap + CREATE above.</p></div>
+      </section>
       <section class="section" id="messagesPage">
         <div class="matches-layout">
           <div class="match-list"><h2>Your connections</h2><div id="matchList"></div></div>
@@ -255,6 +286,7 @@
     </main>
     <nav class="mobile-nav" aria-label="Main navigation">
       <button class="nav-btn active" type="button" data-page="discover"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Discover</button>
+      <button class="nav-btn" type="button" data-page="create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Create</button>
       <button class="nav-btn" type="button" data-page="messages"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.4-3.4A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 2.9 8 7z"></path></svg>Messages</button>
       <button class="nav-btn" type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>Profile</button>
     </nav>
@@ -327,6 +359,7 @@
       refreshDiscover();
       refreshMatches();
       refreshOnline();
+      refreshVideos();
     }
     async function refreshDiscover() {
       try {
@@ -499,13 +532,39 @@
         document.querySelector("#onlineCount").textContent = data.count ? `${data.count} ${data.count === 1 ? "person" : "people"} online` : "Your people are just around the corner";
       } catch (error) { console.warn(error); }
     }
+    // NEW: VIDEOS
+    async function refreshVideos() {
+      try {
+        const res = await fetch("/api/videos", { credentials: "same-origin" });
+        const data = await res.json().catch(() => ({ videos: [] }));
+        const grid = document.querySelector("#videoGrid");
+        const empty = document.querySelector("#videoEmpty");
+        grid.replaceChildren();
+        const videos = data.videos || [];
+        empty.classList.toggle("hidden", videos.length > 0);
+        videos.forEach(v => {
+          const card = document.createElement("div");
+          card.className = "video-card";
+          const vid = document.createElement("video");
+          vid.src = v.url; vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+          const meta = document.createElement("div"); meta.className = "v-meta";
+          const who = document.createElement("strong"); who.textContent = "@" + (v.username || "lunexa");
+          const when = document.createElement("small"); when.textContent = new Date(v.created_at).toLocaleString();
+          const cap = document.createElement("p"); cap.textContent = v.caption || "";
+          meta.append(who, when, cap);
+          card.append(vid, meta);
+          grid.append(card);
+        });
+      } catch(e) { console.warn(e); }
+    }
     function showPage(page) {
       document.querySelectorAll(".section").forEach(section => section.classList.toggle("active", section.id === `${page}Page`));
       document.querySelectorAll(".nav-btn[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-      const titles = { discover: ["Discover", "A swipe is just the beginning."], messages: ["Messages", "A good conversation starts with a connection."], profile: ["Your profile", "A little more of you, just for your people."] };
+      const titles = { discover: ["Discover", "A swipe is just the beginning."], create: ["Create", "Add a video - anybody can post."], messages: ["Messages", "A good conversation starts with a connection."], profile: ["Your profile", "A little more of you, just for your people."] };
       document.querySelector("#pageTitle").textContent = titles[page][0];
       document.querySelector("#pageSubtitle").textContent = titles[page][1];
       if (page === "messages") refreshMatches();
+      if (page === "create") refreshVideos();
     }
 
     document.querySelectorAll(".auth-tab").forEach(tab => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
@@ -536,6 +595,31 @@
         document.querySelector("#profileBio").textContent = me.bio || "Your introduction is waiting to be written.";
         showToast("Your introduction has been saved.");
       } catch (error) { showToast(error.message); }
+    });
+    // NEW: VIDEO UPLOAD HANDLERS
+    document.querySelector("#videoFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if(!f) return;
+      const v = document.querySelector("#createPreview");
+      v.src = URL.createObjectURL(f); v.style.display = "block";
+    });
+    document.querySelector("#videoForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = document.querySelector("#videoError"); err.textContent = "";
+      const file = document.querySelector("#videoFile").files[0];
+      if(!file){ err.textContent = "Pick a video first."; return; }
+      if(file.size > 10*1024*1024){ err.textContent = "Video too big - max 10MB."; return; }
+      const fd = new FormData();
+      fd.append("video", file);
+      fd.append("caption", document.querySelector("#videoCaption").value);
+      try {
+        const res = await fetch("/api/upload_video", { method: "POST", body: fd, credentials: "same-origin" });
+        const data = await res.json().catch(() => ({}));
+        if(!res.ok) throw new Error(data.error || "Upload failed");
+        showToast("Video posted! 🔥");
+        document.querySelector("#videoForm").reset();
+        document.querySelector("#createPreview").style.display = "none";
+        refreshVideos();
+      } catch(err2){ err.textContent = err2.message; }
     });
     let dragStart = null;
     document.querySelector("#swipeCard").addEventListener("pointerdown", event => {
