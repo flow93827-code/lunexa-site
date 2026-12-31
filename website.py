@@ -18,10 +18,8 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
 )
 
-
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
 
 def get_db():
     if "db" not in g:
@@ -29,7 +27,6 @@ def get_db():
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db
-
 
 def init_db():
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
@@ -64,7 +61,6 @@ def init_db():
                 ON messages(sender_id, recipient_id, id);
         """)
 
-
 def public_profile(row, online=False):
     return {
         "username": row["username"],
@@ -74,13 +70,11 @@ def public_profile(row, online=False):
         "online": online,
     }
 
-
 def current_user():
     user_id = session.get("user_id")
     if user_id is None:
         return None
     return get_db().execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
-
 
 def require_login(handler):
     @wraps(handler)
@@ -89,7 +83,6 @@ def require_login(handler):
             return jsonify(error="Please sign in to continue."), 401
         return handler(*args, **kwargs)
     return wrapped
-
 
 def matched_user(db, user_id, other_id):
     row = db.execute("""
@@ -103,28 +96,23 @@ def matched_user(db, user_id, other_id):
     """, (user_id, other_id)).fetchone()
     return bool(row[0])
 
-
 @app.teardown_appcontext
 def close_db(_error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
 
-
 @app.route("/")
 def landing():
     return render_template("website.html")
-
 
 @app.route("/home")
 def home():
     return render_template("home.html")
 
-
 @app.route("/favicon.ico")
 def favicon():
     return "", 204
-
 
 @app.post("/api/register")
 def register():
@@ -156,7 +144,6 @@ def register():
     profile = db.execute("SELECT * FROM users WHERE id = ?", (cursor.lastrowid,)).fetchone()
     return jsonify(profile=public_profile(profile)), 201
 
-
 @app.post("/api/login")
 def login():
     data = request.get_json(silent=True) or {}
@@ -175,19 +162,16 @@ def login():
     session.permanent = True
     return jsonify(profile=public_profile(user))
 
-
 @app.post("/api/logout")
 @require_login
 def logout():
     session.clear()
     return jsonify(ok=True)
 
-
 @app.get("/api/me")
 def me():
     user = current_user()
     return jsonify(profile=public_profile(user) if user else None)
-
 
 @app.post("/api/heartbeat")
 @require_login
@@ -198,7 +182,6 @@ def heartbeat():
     db.commit()
     return jsonify(ok=True)
 
-
 @app.get("/api/online")
 @require_login
 def online():
@@ -208,7 +191,6 @@ def online():
         "SELECT COUNT(*) FROM users WHERE id != ? AND last_seen >= ?", (user["id"], cutoff)
     ).fetchone()[0]
     return jsonify(count=count)
-
 
 @app.get("/api/discover")
 @require_login
@@ -224,7 +206,6 @@ def discover():
         LIMIT 100
     """, (cutoff, user["id"], user["id"])).fetchall()
     return jsonify(profiles=[public_profile(row, bool(row["online"])) for row in rows])
-
 
 @app.post("/api/swipes")
 @require_login
@@ -246,7 +227,6 @@ def swipe():
     db.commit()
     return jsonify(match=decision == "like" and matched_user(db, user["id"], target["id"]))
 
-
 @app.get("/api/matches")
 @require_login
 def matches():
@@ -263,7 +243,6 @@ def matches():
         ORDER BY other.name COLLATE NOCASE
     """, (cutoff, user["id"])).fetchall()
     return jsonify(matches=[public_profile(row, bool(row["online"])) for row in rows])
-
 
 @app.route("/api/messages/<username>", methods=["GET", "POST"])
 @require_login
@@ -296,7 +275,6 @@ def messages(username):
         "mine": row["sender_id"] == user["id"],
     } for row in rows])
 
-
 @app.patch("/api/profile")
 @require_login
 def update_profile():
@@ -311,6 +289,26 @@ def update_profile():
     profile = db.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
     return jsonify(profile=public_profile(profile))
 
+@app.route("/admin")
+def admin():
+    db = get_db()
+    total_users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+    total_swipes = db.execute("SELECT COUNT(*) FROM swipes").fetchone()[0]
+    total_messages = db.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+    last_users = db.execute("SELECT username, name, bio, created_at, last_seen FROM users ORDER BY id DESC LIMIT 20").fetchall()
+    html = f"""
+    <body style="background:#0b0b12;color:white;font-family:sans-serif;padding:20px">
+    <h1>👑 LUNEXA ADMIN - Boss Only</h1>
+    <h2>Total Users: {total_users}</h2>
+    <p>Total Swipes: {total_swipes} | Total Messages: {total_messages}</p>
+    <h3>Last 20 People:</h3>
+    """
+    for u in last_users:
+        html += f"<p>👤 <b>{u['username']}</b> ({u['name']}) - {u['bio'][:60]}<br><small>Joined: {u['created_at']} | Last seen: {u['last_seen']}</small></p><hr>"
+    if not last_users:
+        html += "<p>No users yet.</p>"
+    html += "<br><a href='/' style='color:#ff4d8d'>Back to Lunexa</a></body>"
+    return html
 
 init_db()
 
